@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dolce Tiramisú · Postre artesanal italiano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --espresso:#2C1E20;
+    --espresso-deep:#241618;
+    --espresso-soft:#3A2A2C;
+    --wine:#6E1A2E;
+    --wine-deep:#591324;
+    --wine-bright:#8A2238;
+    --cream:#F6E7CE;
+    --cream-soft:#FBF3E4;
+    --cream-deep:#EFD9B8;
+    --gold:#C9A063;
+    --rose:#B98C77;
+    --ink:#2C1E20;
+    --muted:#8A7766;
+    --font-display:"Bodoni Moda", Georgia, serif;
+    --font-script:"Pinyon Script", cursive;
+    --font-body:"Jost", system-ui, sans-serif;
+    --maxw:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--cream-soft);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .eyebrow{
+    font-family:var(--font-body);
+    font-weight:500;
+    letter-spacing:.34em;
+    text-transform:uppercase;
+    font-size:12.5px;
+    display:inline-flex;align-items:center;gap:14px;
+  }
+  .eyebrow::before,.eyebrow::after{
+    content:"";width:5px;height:5px;border-radius:50%;
+    background:currentColor;opacity:.7;
+  }
+  .eyebrow.solo::before,.eyebrow.solo::after{display:none}
+  .script{font-family:var(--font-script);font-weight:400;line-height:1}
+  h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.05}
+
+  /* ---------- Lattice pattern ---------- */
+  .lattice{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+  /* ---------- Announcement bar ---------- */
+  .topbar{
+    background:var(--wine-deep);color:var(--cream);
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    text-align:center;padding:9px 16px;font-weight:400;
+  }
+  .topbar b{font-weight:600;color:var(--gold)}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:60;
+    background:var(--espresso);
+    transition:background .35s ease, box-shadow .35s ease, padding .35s ease;
+    padding:18px 0;
+  }
+  header.scrolled{
+    background:rgba(44,30,32,.92);
+    backdrop-filter:blur(10px);
+    box-shadow:0 1px 0 rgba(201,160,99,.18);
+    padding:11px 0;
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:13px;color:var(--cream)}
+  .brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;
+    box-shadow:0 0 0 1px rgba(201,160,99,.4)}
+  .brand .bn{line-height:1}
+  .brand .bn .t1{font-family:var(--font-display);font-weight:600;font-size:19px;letter-spacing:.02em}
+  .brand .bn .t2{font-family:var(--font-body);font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-top:3px}
+  .menu{display:flex;align-items:center;gap:30px}
+  .menu a{
+    color:var(--cream);font-size:13.5px;letter-spacing:.13em;text-transform:uppercase;
+    font-weight:400;opacity:.86;position:relative;padding:4px 0;transition:opacity .2s;
+  }
+  .menu a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--gold);transition:width .28s ease}
+  .menu a:hover{opacity:1}
+  .menu a:hover::after{width:100%}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:var(--font-body);font-weight:500;letter-spacing:.06em;
+    font-size:14px;padding:13px 24px;border-radius:2px;cursor:pointer;border:none;
+    transition:transform .2s ease, background .25s ease, color .25s ease, box-shadow .25s ease;
+  }
+  .btn-wine{background:var(--wine);color:var(--cream)}
+  .btn-wine:hover{background:var(--wine-bright);transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(110,26,46,.8)}
+  .btn-cream{background:var(--cream);color:var(--wine)}
+  .btn-cream:hover{background:#fff;transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px rgba(246,231,206,.45)}
+  .btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--gold);color:var(--gold);transform:translateY(-2px)}
+  .btn-sm{padding:10px 18px;font-size:13px}
+  .nav .btn{display:inline-flex}
+  .hamb{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+  .hamb span{width:26px;height:2px;background:var(--cream);transition:.3s;border-radius:2px}
+
+  /* mobile drawer */
+  .drawer{
+    position:fixed;inset:0;z-index:80;background:var(--espresso-deep);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;
+    transform:translateY(-100%);transition:transform .45s cubic-bezier(.7,0,.2,1);
+  }
+  .drawer.open{transform:translateY(0)}
+  .drawer a{color:var(--cream);font-family:var(--font-display);font-size:30px;font-weight:500}
+  .drawer .script{color:var(--gold);font-size:40px}
+  .drawer .close{position:absolute;top:24px;right:26px;font-size:34px;color:var(--cream);background:none;border:none;cursor:pointer;line-height:1}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;background:var(--espresso);color:var(--cream);
+    overflow:hidden;text-align:center;
+    padding:78px 0 0;
+  }
+  .hero .glow{position:absolute;width:680px;height:680px;border-radius:50%;
+    background:radial-gradient(circle,rgba(110,26,46,.55),transparent 62%);
+    top:-220px;left:50%;transform:translateX(-50%);pointer-events:none;filter:blur(8px)}
+  .hero-inner{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:0 28px}
+  .hero .eyebrow{color:var(--gold)}
+  .hero h1{
+    font-size:clamp(58px,12vw,140px);
+    letter-spacing:.005em;margin:20px 0 4px;color:var(--cream);
+    line-height:.92;
+  }
+  .hero h1 .it{font-style:italic;font-weight:500}
+  .hero .tagline{font-family:var(--font-script);font-size:clamp(40px,8vw,72px);color:var(--gold);margin:6px 0 4px;transform:rotate(-2deg)}
+  .hero p.lead{
+    max-width:520px;margin:22px auto 0;font-size:16.5px;line-height:1.7;
+    color:rgba(246,231,206,.82);font-weight:300;
+  }
+  .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+  .hero-strip{
+    position:relative;z-index:2;margin-top:64px;
+    display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:0;
+    border-top:1px solid rgba(201,160,99,.28);
+  }
+  .hero-strip .ph{height:340px;border-right:1px solid rgba(201,160,99,.18)}
+  .hero-strip .ph:last-child{border-right:none}
+  .hero-strip .ph.center{height:400px;margin-top:-30px}
+
+  /* ---------- Placeholder image ---------- */
+  .ph{
+    position:relative;width:100%;
+    background:
+      repeating-linear-gradient(45deg, rgba(110,26,46,.10) 0 2px, transparent 2px 13px),
+      linear-gradient(160deg,#41302F,#2C1E20);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .ph.cream{
+    background:
+      repeating-linear-gradient(45deg, rgba(110,26,46,.07) 0 2px, transparent 2px 13px),
+      linear-gradient(160deg,#F1DFBE,#E7CFa6 120%);
+  }
+  .ph .ph-tag{
+    font-family:ui-monospace,"SF Mono",Menlo,monospace;
+    font-size:11px;letter-spacing:.08em;color:var(--gold);
+    border:1px dashed rgba(201,160,99,.55);border-radius:2px;
+    padding:7px 12px;text-transform:lowercase;background:rgba(44,30,32,.35);
+    text-align:center;max-width:80%;
+  }
+  .ph.cream .ph-tag{color:var(--wine);border-color:rgba(110,26,46,.4);background:rgba(246,231,206,.4)}
+
+  /* ---------- Section frame ---------- */
+  section{position:relative}
+  .sec-head{text-align:center;max-width:620px;margin:0 auto 52px}
+  .sec-head .eyebrow{color:var(--wine);margin-bottom:18px}
+  .sec-head h2{font-size:clamp(38px,6vw,62px);color:var(--ink)}
+  .sec-head h2 .it{font-style:italic;color:var(--wine)}
+  .sec-head p{margin-top:16px;color:var(--muted);font-size:16px;line-height:1.7;font-weight:300}
+
+  /* ---------- Products ---------- */
+  .products{padding:104px 0;background:var(--cream-soft)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  .card{
+    background:#fff;border:1px solid var(--cream-deep);border-radius:4px;overflow:hidden;
+    display:flex;flex-direction:column;
+    transition:transform .35s ease, box-shadow .35s ease, border-color .35s;
+  }
+  .card:hover{transform:translateY(-7px);box-shadow:0 26px 50px -28px rgba(44,30,32,.42);border-color:var(--gold)}
+  .card .ph{height:280px}
+  .card:nth-child(3n+2) .ph{height:330px}
+  .card-body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+  .card-body .num{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.2em;color:var(--gold);margin-bottom:8px}
+  .card-body h3{font-size:26px;color:var(--ink)}
+  .card-body .desc{margin-top:9px;color:var(--muted);font-size:14.5px;line-height:1.6;font-weight:300;flex:1}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-top:18px;border-top:1px solid var(--cream-deep)}
+  .price{font-family:var(--font-display);font-size:21px;color:var(--wine);font-weight:600}
+  .price small{font-family:var(--font-body);font-weight:400;font-size:11px;color:var(--muted);letter-spacing:.05em;display:block;margin-top:2px}
+  .pedir{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--wine);font-weight:500;display:inline-flex;align-items:center;gap:7px;transition:gap .25s,color .25s}
+  .pedir:hover{gap:12px;color:var(--wine-bright)}
+  .price-note{text-align:center;margin-top:34px;font-size:12.5px;color:var(--muted);font-style:italic;letter-spacing:.02em}
+
+  /* ---------- Historia ---------- */
+  .historia{position:relative;background:var(--espresso);color:var(--cream);overflow:hidden;padding:0}
+  .historia .inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+  .historia .ph{min-height:540px}
+  .historia .copy{padding:96px 8% 96px 7%;display:flex;flex-direction:column;justify-content:center}
+  .historia .eyebrow{color:var(--gold);margin-bottom:22px}
+  .historia h2{font-size:clamp(36px,4.6vw,56px);color:var(--cream)}
+  .historia h2 .it{font-style:italic;color:var(--gold)}
+  .historia .script{color:var(--gold);font-size:46px;margin:6px 0 18px}
+  .historia p{color:rgba(246,231,206,.8);font-size:16px;line-height:1.85;font-weight:300;margin-bottom:16px;max-width:460px}
+  .historia .sig{margin-top:14px;font-family:var(--font-script);font-size:40px;color:var(--cream)}
+  .historia .marks{display:flex;gap:40px;margin-top:34px}
+  .historia .marks .m .n{font-family:var(--font-display);font-size:34px;color:var(--gold);font-weight:600}
+  .historia .marks .m .l{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(246,231,206,.62);margin-top:6px}
+
+  /* ---------- Pedidos ---------- */
+  .pedidos{padding:104px 0;background:var(--cream)}
+  .order-wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:0;background:#fff;border:1px solid var(--cream-deep);border-radius:6px;overflow:hidden;box-shadow:0 30px 70px -50px rgba(44,30,32,.5)}
+  .order-left{background:var(--espresso);color:var(--cream);padding:54px 48px;position:relative;overflow:hidden}
+  .order-left .inner{position:relative;z-index:2}
+  .order-left .eyebrow{color:var(--gold);margin-bottom:20px}
+  .order-left h2{font-size:42px;color:var(--cream);line-height:1.04}
+  .order-left h2 .it{font-style:italic;color:var(--gold)}
+  .order-left p{color:rgba(246,231,206,.8);font-size:15px;line-height:1.7;font-weight:300;margin:18px 0 30px;max-width:340px}
+  .order-left .contact-row{display:flex;align-items:center;gap:13px;margin-bottom:16px;font-size:15px}
+  .order-left .contact-row .ic{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(201,160,99,.16);color:var(--gold);flex:none}
+  .order-left .contact-row b{font-weight:500;color:var(--cream)}
+  .order-left .contact-row span{display:block;font-size:11.5px;color:rgba(246,231,206,.6);letter-spacing:.04em}
+  .order-form{padding:50px 48px}
+  .order-form h3{font-family:var(--font-display);font-size:25px;color:var(--ink);margin-bottom:6px}
+  .order-form .fp{font-size:13.5px;color:var(--muted);margin-bottom:26px;font-weight:300}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--wine);font-weight:500;margin-bottom:8px}
+  .field input,.field select,.field textarea{
+    width:100%;font-family:var(--font-body);font-size:15px;color:var(--ink);
+    padding:13px 15px;border:1px solid var(--cream-deep);border-radius:3px;background:var(--cream-soft);
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 3px rgba(110,26,46,.1);background:#fff}
+  .field textarea{resize:vertical;min-height:74px}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .order-form .btn-wine{width:100%;justify-content:center;margin-top:8px}
+  .form-foot{text-align:center;font-size:12px;color:var(--muted);margin-top:14px}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--espresso-deep);color:var(--cream);position:relative;overflow:hidden}
+  .footer-main{position:relative;z-index:2;padding:80px 0 0}
+  .footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:44px;align-items:start}
+  .footer-brand .fb-logo{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+  .footer-brand img{width:60px;height:60px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(201,160,99,.4);flex:none}
+  .footer-brand .fb-names{display:flex;flex-direction:column;line-height:1}
+  .footer-brand .fb-logo .t1{font-family:var(--font-display);font-size:23px;font-weight:600;white-space:nowrap}
+  .footer-brand .fb-logo .t2{font-family:var(--font-script);font-size:27px;color:var(--gold);line-height:1.05;margin-top:3px}
+  .footer-brand p{color:rgba(246,231,206,.66);font-size:14.5px;line-height:1.7;font-weight:300;max-width:300px}
+  .fcol h4{font-family:var(--font-body);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:20px}
+  .fcol a,.fcol p{display:block;color:rgba(246,231,206,.78);font-size:14.5px;margin-bottom:13px;font-weight:300;transition:color .2s}
+  .fcol a:hover{color:var(--gold)}
+  .fqr{text-align:center}
+  .fqr img{width:118px;height:118px;border-radius:6px;background:#fff;padding:7px;margin:0 auto 10px}
+  .fqr span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,231,206,.6)}
+  .footer-bottom{position:relative;z-index:2;margin-top:64px;border-top:1px solid rgba(201,160,99,.2);padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .footer-bottom p{font-size:12.5px;color:rgba(246,231,206,.55);letter-spacing:.04em}
+  .footer-bottom .social{display:flex;gap:12px}
+  .footer-bottom .social a{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(201,160,99,.35);color:var(--cream);transition:.25s}
+  .footer-bottom .social a:hover{background:var(--gold);color:var(--espresso);transform:translateY(-3px)}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  /* ---------- micro-animaciones (sobrias) ---------- */
+  @media (prefers-reduced-motion:no-preference){
+    /* Entrada escalonada del hero (basada en transiciones: el estado en reposo SIEMPRE es visible) */
+    .hero-inner > *{transition:opacity .9s ease, transform .9s cubic-bezier(.2,.75,.2,1)}
+    .hero.preanim .hero-inner > *{opacity:0;transform:translateY(26px)}
+    .hero.preanim .hero-inner .tagline{transform:rotate(-2deg) translateY(26px)}
+    .hero-inner .eyebrow{transition-delay:.10s}
+    .hero-inner h1{transition-delay:.24s}
+    .hero-inner .tagline{transition-delay:.40s}
+    .hero-inner p.lead{transition-delay:.56s}
+    .hero-inner .hero-cta{transition-delay:.70s}
+
+    /* Tira de fotos del hero: aparición suave */
+    .hero-strip .ph{transition:opacity 1s ease, transform 1s cubic-bezier(.2,.75,.2,1);transition-delay:.80s}
+    .hero-strip .ph.center{transition-delay:.92s}
+    .hero-strip .ph:last-child{transition-delay:1.05s}
+    .hero.preanim .hero-strip .ph{opacity:0;transform:translateY(22px)}
+
+    /* El resplandor respira */
+    .hero .glow{animation:glowBreathe 8s ease-in-out infinite}
+    @keyframes glowBreathe{0%,100%{opacity:.85;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.07)}}
+
+    /* La firma en script flota muy suave (arranca tras la entrada) */
+    .hero .tagline{animation:floatTilt 6.5s ease-in-out 1.7s infinite}
+    @keyframes floatTilt{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-6px)}}
+    .historia .script{display:inline-block;animation:floatSoft 7s ease-in-out infinite}
+    @keyframes floatSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+    /* Zoom muy leve en las fotos al pasar el cursor */
+    .card .ph{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+    .card:hover .ph{transform:scale(1.045)}
+
+    /* Acentos dorados del menú con brillo al hover (ya tienen línea, le damos vida) */
+    .menu a::after{transition:width .32s cubic-bezier(.2,.8,.2,1)}
+
+    /* Brillo que cruza los botones llenos al pasar el cursor */
+    .btn-wine,.btn-cream{position:relative;overflow:hidden}
+    .btn-wine::after,.btn-cream::after{
+      content:"";position:absolute;top:0;left:-130%;width:55%;height:100%;
+      background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);
+      transform:skewX(-18deg);transition:left .6s ease;pointer-events:none;
+    }
+    .btn-wine:hover::after,.btn-cream:hover::after{left:130%}
+
+    /* Icono de WhatsApp con latido sutil */
+    .order-left .contact-row .ic{transition:transform .3s ease, background .3s ease}
+    #waLink:hover .ic{transform:scale(1.08);background:rgba(201,160,99,.28)}
+
+    /* Marcas de la historia: aparecen escalonadas al revelarse */
+    .historia .copy.in .marks .m{animation:markRise .7s cubic-bezier(.2,.75,.2,1) backwards}
+    .historia .copy.in .marks .m:nth-child(1){animation-delay:.25s}
+    .historia .copy.in .marks .m:nth-child(2){animation-delay:.38s}
+    .historia .copy.in .marks .m:nth-child(3){animation-delay:.51s}
+    @keyframes markRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+    /* Logo del header: micro respuesta al pasar */
+    .brand img{transition:transform .35s ease, box-shadow .35s ease}
+    .brand:hover img{transform:rotate(-4deg) scale(1.05);box-shadow:0 0 0 2px rgba(201,160,99,.55)}
+  }
+
+  /* ---------- Interacciones extra ---------- */
+  /* Barra de progreso de lectura */
+  .progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:90;
+    background:linear-gradient(90deg,var(--wine-bright),var(--gold));
+    transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+  /* Enlace activo del menú según la sección */
+  .menu a.active{opacity:1;color:var(--gold)}
+  .menu a.active::after{width:100%}
+  /* Botón flotante de WhatsApp */
+  .wa-float{position:fixed;right:22px;bottom:22px;z-index:70;width:58px;height:58px;border-radius:50%;
+    background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 12px 28px -10px rgba(0,0,0,.55);transition:transform .3s ease, opacity .4s ease;
+    opacity:0;transform:translateY(20px) scale(.8);pointer-events:none}
+  .wa-float.show{opacity:1;transform:none;pointer-events:auto}
+  .wa-float:hover{transform:scale(1.08)}
+  .wa-float .wa-tip{position:absolute;right:70px;white-space:nowrap;background:var(--espresso);color:var(--cream);
+    font-size:13px;padding:8px 14px;border-radius:3px;opacity:0;transform:translateX(8px);transition:.3s;pointer-events:none}
+  .wa-float:hover .wa-tip{opacity:1;transform:none}
+  /* Volver arriba */
+  .to-top{position:fixed;right:30px;bottom:92px;z-index:70;width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;
+    background:var(--espresso);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(201,160,99,.45);
+    opacity:0;transform:translateY(14px);pointer-events:none;transition:.35s ease;font-size:18px}
+  .to-top.show{opacity:1;transform:none;pointer-events:auto}
+  .to-top:hover{background:var(--wine)}
+  /* Onda al hacer clic en botones */
+  .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);
+    animation:ripple .65s ease-out forwards;pointer-events:none}
+  @keyframes ripple{to{transform:scale(4);opacity:0}}
+  .btn,.pedir{position:relative;overflow:hidden}
+  /* Brillo que sigue al cursor en tarjetas */
+  .card{position:relative;transform-style:preserve-3d;will-change:transform}
+  .card::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .3s;
+    background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(201,160,99,.16),transparent 45%)}
+  .card:hover::before{opacity:1}
+  /* Aviso tipo toast */
+  .toast{position:fixed;left:50%;bottom:28px;z-index:95;transform:translate(-50%,30px);opacity:0;
+    background:var(--espresso);color:var(--cream);padding:14px 22px;border-radius:4px;font-size:14.5px;
+    box-shadow:0 18px 40px -16px rgba(0,0,0,.6);border-left:3px solid var(--gold);transition:.4s ease;pointer-events:none}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  /* Campos con error */
+  .field.err input{border-color:#B3261E;animation:shake .4s}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  /* Contadores de la historia */
+  .historia .marks .m .n{font-variant-numeric:tabular-nums}
+  /* Indicador de scroll en el hero */
+  .scroll-cue{position:absolute;left:50%;bottom:18px;z-index:3;transform:translateX(-50%);width:24px;height:38px;
+    border-radius:14px;box-shadow:inset 0 0 0 1.5px rgba(246,231,206,.55)}
+  .scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--gold)}
+  @media (prefers-reduced-motion:no-preference){
+    .scroll-cue::after{animation:cue 1.8s ease-in-out infinite}
+    @keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+    .wa-float.show{animation:waPulse 2.8s ease-in-out 1s infinite}
+    @keyframes waPulse{0%,100%{box-shadow:0 12px 28px -10px rgba(0,0,0,.55),0 0 0 0 rgba(37,211,102,.5)}
+      50%{box-shadow:0 12px 28px -10px rgba(0,0,0,.55),0 0 0 14px rgba(37,211,102,0)}}
+    .sec-head h2 .it{display:inline-block;transition:transform .9s cubic-bezier(.2,.75,.2,1) .2s, opacity .9s .2s}
+    .sec-head.reveal:not(.in) h2 .it{transform:translateY(18px) rotate(-3deg);opacity:0}
+    .reveal.zoom{transform:scale(.96)}
+    .reveal.zoom.in{transform:none}
+  }
+  @media(max-width:620px){
+    .wa-float{right:16px;bottom:16px;width:54px;height:54px}
+    .wa-float .wa-tip{display:none}
+    .to-top{right:22px;bottom:80px}
+    .scroll-cue{display:none}
+  }
+
+  /* ---------- responsive ---------- */
+  @media(max-width:980px){
+    .menu,.nav>.btn{display:none}
+    .hamb{display:flex}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .historia .inner{grid-template-columns:1fr}
+    .historia .ph{min-height:320px;order:-1}
+    .order-wrap{grid-template-columns:1fr}
+    .footer-top{grid-template-columns:1fr 1fr;gap:36px}
+    .fqr{grid-column:span 2}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 20px}
+    .hero{padding-top:54px}
+    .hero-strip{grid-template-columns:1fr;margin-top:46px}
+    .hero-strip .ph,.hero-strip .ph.center{height:240px;margin-top:0;border-right:none;border-bottom:1px solid rgba(201,160,99,.18)}
+    .grid{grid-template-columns:1fr}
+    .card:nth-child(3n+2) .ph,.card .ph{height:260px}
+    .order-left,.order-form{padding:40px 26px}
+    .frow{grid-template-columns:1fr}
+    .footer-top{grid-template-columns:1fr;gap:34px}
+    .fqr{grid-column:auto;justify-self:start;text-align:left}
+    .fqr img{margin:0 0 10px}
+    .footer-bottom{flex-direction:column;align-items:flex-start}
+    .historia .copy{padding:60px 26px}
+    .topbar{font-size:10.5px;letter-spacing:.1em}
+    .brand .bn{display:flex;flex-direction:column}
+    .brand .bn .t2{white-space:nowrap;font-size:8.5px;letter-spacing:.24em}
+  }
+  @media(max-width:360px){ .brand .bn .t2{display:none} }
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <span class="wa-tip">¿Se te antojó? Escríbenos</span>
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+</a>
+<button class="to-top" id="toTop" aria-label="Volver arriba">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ===== Top bar ===== -->
+<div class="topbar">Hecho a mano en Honduras &nbsp;·&nbsp; Pedidos con <b>24h</b> de anticipación &nbsp;·&nbsp; Entrega a domicilio</div>
+
+<!-- ===== Header ===== -->
+<header id="header">
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="Dolce Tiramisú inicio">
+      <img src="assets/logo-dt.png" alt="Logo Dolce Tiramisú" />
+      <span class="bn">
+        <span class="t1">Dolce Tiramisú</span>
+        <span class="t2">Capas de felicidad</span>
+      </span>
+    </a>
+    <nav class="menu" aria-label="Navegación principal">
+      <a href="#menu">Nuestro Tiramisú</a>
+      <a href="#historia">Historia</a>
+      <a href="#pedidos">Pedidos</a>
+    </nav>
+    <a href="#pedidos" class="btn btn-wine btn-sm">Pedir ahora</a>
+    <button class="hamb" id="hamb" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ===== Mobile drawer ===== -->
+<div class="drawer" id="drawer">
+  <button class="close" id="closeDrawer" aria-label="Cerrar menú">&times;</button>
+  <a href="#menu" data-close>Nuestro Tiramisú</a>
+  <a href="#historia" data-close>Historia</a>
+  <a href="#pedidos" data-close>Pedidos</a>
+  <span class="script" style="font-size:46px">Capas de felicidad</span>
+</div>
+
+<!-- ===== Hero ===== -->
+<section class="hero preanim" id="inicio">
+  <svg class="lattice" aria-hidden="true"><defs>
+    <pattern id="quat" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(0)">
+      <g fill="none" stroke="#C9A063" stroke-width="1" opacity="0.16">
+        <circle cx="0" cy="0" r="32"/><circle cx="64" cy="0" r="32"/>
+        <circle cx="0" cy="64" r="32"/><circle cx="64" cy="64" r="32"/>
+        <circle cx="32" cy="32" r="32"/>
+      </g>
+    </pattern></defs>
+    <rect width="100%" height="100%" fill="url(#quat)"/>
+  </svg>
+  <div class="glow"></div>
+  <div class="hero-inner">
+    <span class="eyebrow">Postre artesanal italiano</span>
+    <h1>Dolce <span class="it">Tiramisú</span></h1>
+    <div class="tagline">Capas de felicidad</div>
+    <p class="lead">Cada copa es un pequeño ritual: bizcocho bañado en espresso, crema de mascarpone batida a mano y un velo de cacao. Hecho fresco, por encargo.</p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn btn-cream">Ver el menú</a>
+      <a href="#pedidos" class="btn btn-ghost">Pedir por WhatsApp</a>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <div class="ph"><span class="ph-tag">foto · copa individual</span></div>
+    <div class="ph center"><span class="ph-tag">foto principal · tiramisú clásico (vertical)</span></div>
+    <div class="ph"><span class="ph-tag">foto · detalle del cacao</span></div>
+  </div>
+  <a href="#menu" class="scroll-cue" aria-label="Bajar al menú"></a>
+</section>
+
+<!-- ===== Productos ===== -->
+<section class="products" id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Nuestro Tiramisú</span>
+      <h2>Una carta de <span class="it">antojos</span></h2>
+      <p>El clásico de la casa y nuestras variaciones de temporada. Todos en porción individual; también por encargo en formato familiar.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="price-note">Precios sujetos a disponibilidad · Pedidos con 24 h de anticipación.</p>
+  </div>
+</section>
+
+<!-- ===== Historia ===== -->
+<section class="historia" id="historia">
+  <svg class="lattice" aria-hidden="true"><rect width="100%" height="100%" fill="url(#quat)"/></svg>
+  <div class="inner">
+    <div class="ph"><span class="ph-tag">foto ambiente · manos preparando el tiramisú (vertical)</span></div>
+    <div class="copy reveal">
+      <span class="eyebrow">Nuestra historia</span>
+      <h2>Una receta italiana, <span class="it">hecha en casa</span></h2>
+      <div class="script">Capas de felicidad</div>
+      <p>Dolce Tiramisú nació de un antojo y de la receta de siempre: la que se prepara con calma, con ingredientes de verdad y sin atajos. Batimos el mascarpone a mano y dejamos que cada copa repose hasta el punto justo.</p>
+      <p>Hoy seguimos haciéndolo igual — en pequeñas tandas, fresco y por encargo, para que cada cliente reciba su porción de felicidad recién hecha.</p>
+      <div class="sig">— Dolce Tiramisú</div>
+      <div class="marks">
+        <div class="m"><div class="n">100%</div><div class="l">Artesanal</div></div>
+        <div class="m"><div class="n">24h</div><div class="l">Recién hecho</div></div>
+        <div class="m"><div class="n">+504</div><div class="l">Honduras</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Pedidos ===== -->
+<section class="pedidos" id="pedidos">
+  <div class="wrap">
+    <div class="order-wrap reveal zoom">
+      <div class="order-left">
+        <svg class="lattice" aria-hidden="true"><rect width="100%" height="100%" fill="url(#quat)"/></svg>
+        <div class="inner">
+          <span class="eyebrow">Haz tu pedido</span>
+          <h2>Felicidad <span class="it">a domicilio</span></h2>
+          <p>Escríbenos por WhatsApp o completa el formulario y armamos tu pedido en minutos. Recomendamos ordenar con 24 horas de anticipación.</p>
+          <a class="contact-row" id="waLink" href="#" target="_blank" rel="noopener">
+            <span class="ic" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.15c-1.52 0-3.01-.41-4.3-1.18l-.31-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.35c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+            </span>
+            <span><b>+504 9569-1810</b><span>WhatsApp · toca para escribir</span></span>
+          </a>
+          <a class="contact-row" href="https://instagram.com/dolcetiramisuhn" target="_blank" rel="noopener">
+            <span class="ic" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span><b>@dolcetiramisuhn</b><span>Síguenos en Instagram</span></span>
+          </a>
+        </div>
+      </div>
+      <form class="order-form" id="orderForm">
+        <h3>Arma tu pedido</h3>
+        <p class="fp">Al enviar, abriremos WhatsApp con tu pedido listo para mandar.</p>
+        <div class="field">
+          <label for="of-name">Nombre</label>
+          <input id="of-name" name="name" type="text" placeholder="Tu nombre" required />
+        </div>
+        <div class="frow">
+          <div class="field">
+            <label for="of-prod">Sabor</label>
+            <select id="of-prod" name="prod"></select>
+          </div>
+          <div class="field">
+            <label for="of-qty">Cantidad</label>
+            <input id="of-qty" name="qty" type="number" min="1" value="1" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="of-date">Fecha de entrega</label>
+          <input id="of-date" name="date" type="date" />
+        </div>
+        <div class="field">
+          <label for="of-note">Notas (opcional)</label>
+          <textarea id="of-note" name="note" placeholder="Mensaje en la tapa, sin azúcar, dirección de entrega…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-wine">Enviar pedido por WhatsApp</button>
+        <p class="form-foot">Sin compromiso · Confirmamos disponibilidad por chat</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <svg class="lattice" aria-hidden="true"><rect width="100%" height="100%" fill="url(#quat)"/></svg>
+  <div class="wrap footer-main">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="fb-logo">
+          <img src="assets/logo-dt.png" alt="Logo Dolce Tiramisú" />
+          <span class="fb-names">
+            <span class="t1">Dolce Tiramisú</span>
+            <span class="t2">Capas de felicidad</span>
+          </span>
+        </div>
+        <p>Postre artesanal italiano hecho a mano en Honduras. Tiramisú fresco, por encargo, en pequeñas tandas.</p>
+      </div>
+      <div class="fcol">
+        <h4>Explorar</h4>
+        <a href="#menu">Nuestro Tiramisú</a>
+        <a href="#historia">Historia</a>
+        <a href="#pedidos">Pedidos</a>
+      </div>
+      <div class="fcol">
+        <h4>Contacto</h4>
+        <a href="#" id="waFooter" target="_blank" rel="noopener">+504 9569-1810</a>
+        <a href="https://instagram.com/dolcetiramisuhn" target="_blank" rel="noopener">@dolcetiramisuhn</a>
+        <p>Mantener refrigerado</p>
+      </div>
+      <div class="fqr">
+        <img src="assets/qr-instagram.png" alt="Código QR de Instagram @dolcetiramisuhn" />
+        <span>Escanéame</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Dolce Tiramisú · Todos los derechos reservados</p>
+      <div class="social">
+        <a href="https://instagram.com/dolcetiramisuhn" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="#" id="waSocial" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.15c-1.52 0-3.01-.41-4.3-1.18l-.31-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.35c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ====== Config editable ======
+  const WHATSAPP_NUMBER = "50495691810"; // formato internacional, sin + ni espacios
+
+  // ====== Productos (editables) ======
+  const PRODUCTS = [
+    {n:"Individual Frasco", d:"Una porción servida en frasco, lista para llevar y disfrutar.", p:"L. 150", por:"1 porción"},
+    {n:"Individual", d:"Una porción de nuestro tiramisú artesanal, recién hecho.", p:"L. 150", por:"1 porción"},
+    {n:"Duo Perfecto", d:"Dos porciones para compartir. Ideal para acompañar.", p:"L. 300", por:"2 porciones"},
+    {n:"Familiar", d:"De 4 a 6 porciones. Perfecto para la mesa de casa.", p:"L. 600", por:"4 a 6 porciones"},
+    {n:"Para Celebrar", d:"De 12 a 15 porciones. El centro de cualquier celebración.", p:"L. 800", por:"12 a 15 porciones"},
+  ];
+
+  const phTags = ["individual · frasco","individual","duo perfecto","familiar","para celebrar"];
+  const grid = document.getElementById('grid');
+  PRODUCTS.forEach((pr,i)=>{
+    const cls = (i%3===1) ? "" : "";
+    grid.insertAdjacentHTML('beforeend', `
+      <article class="card reveal ${i%3===0?'':i%3===1?'d1':'d2'}">
+        <div class="ph"><span class="ph-tag">foto · ${phTags[i]}</span></div>
+        <div class="card-body">
+          <div class="num">0${i+1}</div>
+          <h3>${pr.n}</h3>
+          <p class="desc">${pr.d}</p>
+          <div class="card-foot">
+            <div class="price">${pr.p}<small>${pr.por}</small></div>
+            <a class="pedir" href="#" data-prod="${pr.n}">Pedir →</a>
+          </div>
+        </div>
+      </article>`);
+  });
+
+  // ====== Select del formulario ======
+  const sel = document.getElementById('of-prod');
+  PRODUCTS.forEach(pr=> sel.insertAdjacentHTML('beforeend', `<option value="${pr.n}">${pr.n}</option>`));
+
+  // ====== WhatsApp links ======
+  function waURL(text){ return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`; }
+  const baseMsg = "¡Hola Dolce Tiramisú! Quiero hacer un pedido 🍮";
+  ['waLink','waFooter','waSocial','waFloat'].forEach(id=>{ const el=document.getElementById(id); if(el) el.href = waURL(baseMsg); });
+
+  // card "Pedir" -> WhatsApp con producto
+  document.querySelectorAll('.pedir').forEach(a=>{
+    a.addEventListener('click', e=>{
+      e.preventDefault();
+      window.open(waURL(`¡Hola! Quiero pedir un *${a.dataset.prod}* 🍮 ¿Tienen disponible?`),'_blank');
+    });
+  });
+
+  // ====== Formulario -> WhatsApp ======
+  document.getElementById('orderForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    const f = e.target;
+    const name = f.name.value.trim();
+    const prod = f.prod.value;
+    const qty = f.qty.value;
+    const date = f.date.value;
+    const note = f.note.value.trim();
+    let msg = `¡Hola Dolce Tiramisú! 🍮 Soy *${name||"—"}*.\n`;
+    msg += `Quiero pedir: *${qty}x ${prod}*`;
+    if(date){ const [y,m,d]=date.split('-'); msg += `\nFecha de entrega: ${d}/${m}/${y}`; }
+    if(note) msg += `\nNotas: ${note}`;
+    msg += `\n¡Gracias!`;
+    showToast('¡Listo! Abriendo WhatsApp con tu pedido 🍮');
+    window.open(waURL(msg),'_blank');
+  });
+
+  // ====== Header scroll state ======
+  const header = document.getElementById('header');
+  const onScroll = ()=> header.classList.toggle('scrolled', window.scrollY > 30);
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  // ====== Mobile drawer ======
+  const drawer = document.getElementById('drawer');
+  document.getElementById('hamb').addEventListener('click', ()=> drawer.classList.add('open'));
+  document.getElementById('closeDrawer').addEventListener('click', ()=> drawer.classList.remove('open'));
+  drawer.querySelectorAll('[data-close]').forEach(a=> a.addEventListener('click', ()=> drawer.classList.remove('open')));
+
+  // ====== Reveal on scroll ======
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+  },{threshold:.14, rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+  // ====== Fecha mínima: mañana (24h de anticipación) ======
+  (function(){
+    const t = new Date(); t.setDate(t.getDate()+1);
+    const p = n=> String(n).padStart(2,'0');
+    document.getElementById('of-date').min = `${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`;
+  })();
+
+  // ====== Interacciones extra ======
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  // Toast
+  const toastEl = document.getElementById('toast'); let toastT;
+  function showToast(text){ toastEl.textContent=text; toastEl.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>toastEl.classList.remove('show'),3200); }
+
+  // Progreso, botón flotante, volver arriba
+  const prog=document.getElementById('progress'), waF=document.getElementById('waFloat'), toTop=document.getElementById('toTop');
+  const heroEl=document.querySelector('.hero');
+  function onScrollExtra(){
+    const max=document.documentElement.scrollHeight-innerHeight;
+    prog.style.transform=`scaleX(${max>0?scrollY/max:0})`;
+    const past=scrollY>heroEl.offsetHeight*.6;
+    waF.classList.toggle('show',past); toTop.classList.toggle('show',scrollY>innerHeight*1.4);
+  }
+  onScrollExtra(); addEventListener('scroll',onScrollExtra,{passive:true});
+  toTop.addEventListener('click',()=>scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'}));
+
+  // Menú activo según la sección visible
+  const navLinks=[...document.querySelectorAll('.menu a')];
+  const spy=new IntersectionObserver(es=>es.forEach(en=>{
+    if(en.isIntersecting) navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id));
+  }),{rootMargin:'-45% 0px -50% 0px'});
+  ['menu','historia','pedidos','inicio'].forEach(id=>{const s=document.getElementById(id); if(s) spy.observe(s);});
+
+  // Onda al hacer clic
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('.btn,.pedir'); if(!b||reduceMotion) return;
+    const r=b.getBoundingClientRect(), s=Math.max(r.width,r.height);
+    const sp=document.createElement('span'); sp.className='ripple';
+    sp.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;
+    b.appendChild(sp); setTimeout(()=>sp.remove(),700);
+  });
+
+  // Tarjetas: inclinación 3D y brillo que sigue al cursor (solo con mouse)
+  if(finePointer && !reduceMotion){
+    document.querySelectorAll('.card').forEach(c=>{
+      c.addEventListener('mousemove',e=>{
+        const r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+        c.style.setProperty('--mx',x*100+'%'); c.style.setProperty('--my',y*100+'%');
+        c.style.transform=`perspective(900px) rotateX(${(.5-y)*6}deg) rotateY(${(x-.5)*7}deg) translateY(-7px)`;
+      });
+      c.addEventListener('mouseleave',()=>{ c.style.transform=''; });
+    });
+    // Parallax suave del hero
+    const glow=document.querySelector('.hero .glow'), strip=document.querySelector('.hero-strip');
+    addEventListener('scroll',()=>{
+      const y=scrollY; if(y>heroEl.offsetHeight) return;
+      strip.style.transform=`translateY(${y*-.08}px)`;
+      glow.style.marginTop=`${y*.25}px`;
+    },{passive:true});
+  }
+
+  // Contadores animados en la historia
+  const counterIO=new IntersectionObserver(es=>es.forEach(en=>{
+    if(!en.isIntersecting) return; counterIO.unobserve(en.target);
+    en.target.querySelectorAll('.marks .n').forEach(n=>{
+      const m=n.textContent.match(/^(\D*)(\d+)(.*)$/); if(!m||m[1]||reduceMotion) return; // no animar "+504"
+      const [,pre,num,suf]=m, end=+num, t0=performance.now(), dur=1400;
+      (function step(t){ const p=Math.min((t-t0)/dur,1), v=Math.round(end*(1-Math.pow(1-p,3)));
+        n.textContent=pre+v+suf; if(p<1) requestAnimationFrame(step); })(t0);
+    });
+  }),{threshold:.4});
+  const hc=document.querySelector('.historia .copy'); if(hc) counterIO.observe(hc);
+
+  // Validación amable del formulario
+  const nameIn=document.getElementById('of-name');
+  nameIn.addEventListener('invalid',e=>{ e.preventDefault(); const f=nameIn.closest('.field');
+    f.classList.remove('err'); void f.offsetWidth; f.classList.add('err'); nameIn.focus();
+    showToast('Escribe tu nombre para armar el pedido'); });
+  nameIn.addEventListener('input',()=>nameIn.closest('.field').classList.remove('err'));
+
+  // "Pedir" en tarjetas: avisar antes de abrir WhatsApp
+  document.querySelectorAll('.pedir').forEach(a=>a.addEventListener('click',()=>showToast(`Abriendo WhatsApp · ${a.dataset.prod}`)));
+
+  // ====== Year ======
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ====== Entrada del hero (se dispara al cargar; el estado en reposo ya es visible) ======
+  (function(){
+    const hero = document.querySelector('.hero');
+    if(!hero) return;
+    setTimeout(()=> hero.classList.remove('preanim'), 80);
+  })();
+</script>
+</body>
+</html>
